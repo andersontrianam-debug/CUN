@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Cuenta - Pasajero | MELGARVIAJA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background: #f8fafc; }
+        .btn-whatsapp {
+            position: fixed; right: 20px; bottom: 20px; width: 56px; height: 56px;
+            background-color: #10B981; border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; z-index: 999; box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+        .btn-whatsapp:hover { transform: scale(1.1); }
+    </style>
+</head>
+<body class="bg-slate-50">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-slate-200 sticky top-0 z-50">
+        <div class="container mx-auto px-5 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-emerald-600 text-2xl">directions_car</span>
+                <span class="font-extrabold text-xl">MELGAR<span class="text-emerald-600">VIAJA</span></span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span id="userName" class="text-sm font-semibold text-slate-700">Cargando...</span>
+                <button id="logoutBtn" class="bg-red-500 text-white px-4 py-2 rounded-full text-sm font-bold hover:bg-red-600 transition">
+                    Cerrar Sesión
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-5 py-8">
+        <!-- Tabs -->
+        <div class="flex gap-2 mb-8 border-b border-slate-200">
+            <button id="tabSolicitar" class="px-6 py-3 font-bold text-emerald-600 border-b-2 border-emerald-600 transition">Solicitar Viaje</button>
+            <button id="tabHistorial" class="px-6 py-3 font-bold text-slate-500 hover:text-emerald-600 transition">Mis Viajes</button>
+        </div>
+
+        <!-- Panel Solicitar Viaje -->
+        <div id="panelSolicitar" class="bg-white rounded-2xl shadow-sm p-6 max-w-2xl mx-auto">
+            <h2 class="text-2xl font-bold mb-6">Solicitar un viaje</h2>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Origen</label>
+                    <select id="origenSelect" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500">
+                        <option value="Centro Melgar">Centro Melgar</option>
+                        <option value="Termales">Termales</option>
+                        <option value="Cocheros">Cocheros</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Destino</label>
+                    <select id="destinoSelect" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500">
+                        <option value="Centro Melgar">Centro Melgar</option>
+                        <option value="Carmen de Apicalá">Carmen de Apicalá</option>
+                        <option value="Girardot">Girardot</option>
+                        <option value="Vereda La Cajita">Vereda La Cajita</option>
+                        <option value="Vereda Chimbi">Vereda Chimbi</option>
+                    </select>
+                </div>
+
+                <div class="bg-emerald-50 p-4 rounded-xl flex justify-between items-center">
+                    <span class="font-bold text-emerald-800">Tarifa Estimada:</span>
+                    <span id="tarifaEstimada" class="text-2xl font-extrabold text-emerald-600">$0</span>
+                </div>
+
+                <button id="solicitarViajeBtn" class="w-full bg-emerald-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-emerald-700 transition">
+                    Solicitar Viaje
+                </button>
+            </div>
+        </div>
+
+        <!-- Panel Historial -->
+        <div id="panelHistorial" class="hidden bg-white rounded-2xl shadow-sm p-6">
+            <h2 class="text-2xl font-bold mb-6">Historial de viajes</h2>
+            <div id="historialList" class="space-y-3">
+                <p class="text-slate-500 text-center py-8">Cargando historial...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-slate-500 text-sm">
+        <p>© 2024 MELGARVIAJA - Tu transporte de confianza</p>
+    </footer>
+
+    <a class="btn-whatsapp" href="https://wa.me/573102111111">
+        <svg fill="white" height="30" viewBox="0 0 16 16" width="30" xmlns="http://www.w3.org/2000/svg">
+            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93a7.898 7.898 0 0 0-2.327-5.607zM7.994 14.52a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+        </svg>
+    </a>
+
+    <script>
+        // Verificar sesión al cargar la página
+        fetch('../backend/verificar_sesion.php')
+            .then(res => res.json())
+            .then(data => {
+                if (!data.logueado) {
+                    window.location.href = '../login.html';
+                } else {
+                    document.getElementById('userName').textContent = data.usuario.nombre;
+                    if (data.usuario.es_conductor == 1) {
+                        // Si es conductor, redirigir al dashboard de conductor
+                        window.location.href = '../conductor/dashboard.html';
+                    }
+                }
+            })
+            .catch(() => window.location.href = '../login.html');
+
+        // Tarifas predefinidas
+        const tarifas = {
+            'Centro Melgar-Carmen de Apicalá': 25000,
+            'Centro Melgar-Girardot': 32000,
+            'Centro Melgar-Vereda La Cajita': 18000,
+            'Centro Melgar-Vereda Chimbi': 20000,
+            'Termales-Carmen de Apicalá': 30000,
+            'Cocheros-Girardot': 28000
+        };
+
+        function actualizarTarifa() {
+            const origen = document.getElementById('origenSelect').value;
+            const destino = document.getElementById('destinoSelect').value;
+            const clave = `${origen}-${destino}`;
+            const precio = tarifas[clave] || 25000;
+            document.getElementById('tarifaEstimada').textContent = `$${precio.toLocaleString('es-CO')}`;
+        }
+
+        document.getElementById('origenSelect').addEventListener('change', actualizarTarifa);
+        document.getElementById('destinoSelect').addEventListener('change', actualizarTarifa);
+        actualizarTarifa();
+
+        // Solicitar viaje
+        document.getElementById('solicitarViajeBtn').addEventListener('click', function() {
+            const origen = document.getElementById('origenSelect').value;
+            const destino = document.getElementById('destinoSelect').value;
+            const precio = document.getElementById('tarifaEstimada').textContent.replace('$', '').replace(/\./g, '');
+
+            fetch('../backend/solicitar_viaje.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ origen, destino, precio: parseInt(precio) })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    alert('✅ ' + data.message);
+                    cargarHistorial();
+                    document.getElementById('tabHistorial').click();
+                } else {
+                    alert('❌ ' + data.message);
+                }
+            })
+            .catch(error => alert('Error: ' + error));
+        });
+
+        // Cargar historial
+        function cargarHistorial() {
+            fetch('../backend/mis_viajes.php')
+                .then(res => res.json())
+                .then(data => {
+                    const container = document.getElementById('historialList');
+                    if (data.success && data.viajes.length > 0) {
+                        container.innerHTML = data.viajes.map(viaje => `
+                            <div class="border border-slate-200 rounded-xl p-4 hover:shadow-md transition">
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <p class="font-bold">${viaje.origen_texto} → ${viaje.destino_texto}</p>
+                                        <p class="text-sm text-slate-500">${viaje.fecha_solicitud}</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="font-bold text-emerald-600">$${parseInt(viaje.precio_final).toLocaleString('es-CO')}</p>
+                                        <span class="text-xs px-2 py-1 rounded-full ${viaje.estado === 'pendiente' ? 'bg-yellow-100 text-yellow-700' : 'bg-green-100 text-green-700'}">${viaje.estado}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('');
+                    } else {
+                        container.innerHTML = '<p class="text-slate-500 text-center py-8">No tienes viajes solicitados aún</p>';
+                    }
+                });
+        }
+
+        // Tabs
+        document.getElementById('tabSolicitar').addEventListener('click', () => {
+            document.getElementById('panelSolicitar').classList.remove('hidden');
+            document.getElementById('panelHistorial').classList.add('hidden');
+            document.getElementById('tabSolicitar').classList.add('text-emerald-600', 'border-b-2', 'border-emerald-600');
+            document.getElementById('tabSolicitar').classList.remove('text-slate-500');
+            document.getElementById('tabHistorial').classList.remove('text-emerald-600', 'border-b-2', 'border-emerald-600');
+            document.getElementById('tabHistorial').classList.add('text-slate-500');
+        });
+
+        document.getElementById('tabHistorial').addEventListener('click', () => {
+            document.getElementById('panelHistorial').classList.remove('hidden');
+            document.getElementById('panelSolicitar').classList.add('hidden');
+            document.getElementById('tabHistorial').classList.add('text-emerald-600', 'border-b-2', 'border-emerald-600');
+            document.getElementById('tabHistorial').classList.remove('text-slate-500');
+            document.getElementById('tabSolicitar').classList.remove('text-emerald-600', 'border-b-2', 'border-emerald-600');
+            document.getElementById('tabSolicitar').classList.add('text-slate-500');
+            cargarHistorial();
+        });
+
+        // Cerrar sesión
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            fetch('../backend/logout.php')
+                .then(() => window.location.href = '../login.html');
+        });
+    </script>
+</body>
+</html>

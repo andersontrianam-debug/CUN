@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MelgarViaja - Vista del Conductor</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#006c49",
+                    "on-primary-fixed": "#002113",
+                    "surface-variant": "#d9e3f6",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "surface-bright": "#f8f9ff",
+                    "on-primary-container": "#00422b",
+                    "surface-container": "#e6eeff",
+                    "secondary": "#505f76",
+                    "on-background": "#121c2a",
+                    "on-primary-fixed-variant": "#005236",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-container": "#523200",
+                    "surface": "#f8f9ff",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#d0dbed",
+                    "surface-container-highest": "#d9e3f6",
+                    "on-surface-variant": "#3c4a42",
+                    "inverse-surface": "#27313f",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "on-tertiary-fixed": "#2a1700",
+                    "tertiary": "#855300",
+                    "on-secondary-container": "#54647a",
+                    "surface-tint": "#006c49",
+                    "secondary-container": "#d0e1fb",
+                    "inverse-on-surface": "#eaf1ff",
+                    "background": "#f8f9ff",
+                    "on-secondary-fixed": "#0b1c30",
+                    "tertiary-fixed": "#ffddb8",
+                    "outline": "#6c7a71",
+                    "tertiary-container": "#e29100",
+                    "primary-fixed-dim": "#4edea3",
+                    "surface-container-high": "#dee9fc",
+                    "outline-variant": "#bbcabf",
+                    "primary-container": "#10b981",
+                    "on-surface": "#121c2a",
+                    "on-error-container": "#93000a",
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#eff4ff",
+                    "primary-fixed": "#6ffbbe",
+                    "inverse-primary": "#4edea3",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "secondary-fixed": "#d3e4fe"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Manrope', sans-serif; }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .map-gradient-overlay {
+            background: linear-gradient(180deg, rgba(248, 249, 255, 0.9) 0%, rgba(248, 249, 255, 0) 20%, rgba(248, 249, 255, 0) 80%, rgba(248, 249, 255, 1) 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased overflow-hidden h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md shadow-[0px_20px_40px_rgba(18,28,42,0.06)] flex justify-between items-center px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-emerald-600 dark:text-emerald-400">menu</span>
+<span class="text-xl font-extrabold tracking-tight text-emerald-700 dark:text-emerald-500 font-headline">MelgarViaja</span>
+</div>
+<!-- Driver Status Toggle -->
+<div class="flex items-center gap-2 bg-surface-container-high px-4 py-2 rounded-full border border-outline-variant/15">
+<span class="text-xs font-bold uppercase tracking-wider text-emerald-700">En Línea</span>
+<div class="w-12 h-6 bg-primary-container rounded-full relative cursor-pointer shadow-inner">
+<div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full shadow-md"></div>
+</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-emerald-100 overflow-hidden ring-2 ring-emerald-500/20">
+<img alt="Profile" data-alt="professional portrait of a friendly male driver smiling, wearing a clean polo shirt, soft outdoor morning lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMnT41LxFFuqIW3zqqGUSbWBVIplxbKei3aOWtbW7pyP3WVp4tB73lxSYsWjn0OJ2Jsoay4_1khcPreBAA8he8I8hshQ1erzh5IRLQHGhsh2d-OwKVglqv33nziOy30e-Zje5UxV4naLnWvr98wMzQ1qN0o0b_rWnwVO9U17pHr48Ja-AVVMhDAEWoYd9lQxqGW6f5KkZIk4WXPFo0ZlShKitEhsoAuS7-fTjibVmr7nBtPjq2xtqumN5DK5iJwNGejelX4YXP0w"/>
+</div>
+</header>
+<!-- Main Content: Map Canvas -->
+<main class="flex-grow relative mt-16 overflow-hidden">
+<!-- Interactive Map Mockup -->
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover grayscale-[0.2] contrast-[0.9]" data-alt="Clean minimalist map view of an urban tropical resort area with green spaces and road network, aerial perspective" data-location="Melgar, Colombia" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFfC9spI6wmHy_mmsaeksM6hkpilATWjH1NNAN1o7bhADFXwGApjDmkKToiLibufxR8B4b4sA6YWQtCEQKMgrsuKq7L5CvkhvwMkRm-H3NSpKnpc03t1oDZ8K5NF8sAo1vmCyA3PRXVFKypvtu9lliGAz1jy4j1fmuElkDTUqUMxs4-NyhAO88_VPOAr5IVX6OPHpYIdTS9Lg8bhbOSJ-bUOAy4P1kdLFl08Q-plUXYLMDEn_pEKY0LeUalIpFZ_-pZ3U4dj6oIQ"/>
+<div class="absolute inset-0 map-gradient-overlay pointer-events-none"></div>
+<!-- Active Request Pins -->
+<div class="absolute top-[30%] left-[40%] animate-bounce">
+<div class="bg-primary text-white p-3 rounded-full shadow-lg flex items-center justify-center ring-4 ring-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person_pin_circle</span>
+</div>
+<div class="absolute top-12 left-1/2 -translate-x-1/2 whitespace-nowrap bg-white px-3 py-1 rounded-lg shadow-sm text-xs font-bold border border-emerald-100">
+                    Suroeste (3 min)
+                </div>
+</div>
+<div class="absolute top-[55%] left-[65%] opacity-80">
+<div class="bg-primary-container text-white p-2 rounded-full shadow-md flex items-center justify-center border-2 border-white">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+</div>
+</div>
+<!-- Floating Heatmap Action Button -->
+<div class="absolute right-6 bottom-[32%] z-30">
+<button class="group flex items-center gap-3 bg-white/90 backdrop-blur-md px-5 py-4 rounded-2xl shadow-[0px_10px_30px_rgba(18,28,42,0.1)] border border-outline-variant/10 hover:bg-emerald-50 transition-all active:scale-95">
+<div class="bg-gradient-to-br from-orange-400 to-red-500 p-2 rounded-xl text-white shadow-lg shadow-orange-500/20">
+<span class="material-symbols-outlined">local_fire_department</span>
+</div>
+<div class="text-left">
+<p class="text-[10px] uppercase font-extrabold text-slate-400 tracking-widest leading-none">Demanda Alta</p>
+<p class="text-sm font-bold text-on-surface">Zonas de Calor</p>
+</div>
+</button>
+</div>
+<!-- Dashboard Panel -->
+<section class="absolute bottom-6 inset-x-6 z-40">
+<div class="glass-panel p-6 rounded-[2.5rem] shadow-2xl border border-white/40">
+<!-- Earnings Header -->
+<div class="flex justify-between items-end mb-6">
+<div>
+<p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Ganancias de Hoy</p>
+<h2 class="text-4xl font-extrabold text-emerald-800 flex items-baseline">
+<span class="text-2xl mr-1 font-bold text-emerald-600">$</span>185.400
+                        </h2>
+</div>
+<div class="text-right">
+<div class="flex items-center justify-end text-emerald-600 mb-1">
+<span class="material-symbols-outlined text-sm mr-1" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-lg font-bold">4.92</span>
+</div>
+<p class="text-xs font-medium text-slate-400">Calificación Actual</p>
+</div>
+</div>
+<!-- Bento Stats Grid -->
+<div class="grid grid-cols-2 gap-4">
+<!-- Stat 1 -->
+<div class="bg-surface-container-low/50 p-4 rounded-3xl flex items-center gap-4 border border-white/50">
+<div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-emerald-600 shadow-sm">
+<span class="material-symbols-outlined">route</span>
+</div>
+<div>
+<p class="text-2xl font-bold text-on-surface">12</p>
+<p class="text-[11px] font-semibold text-slate-500 uppercase">Viajes</p>
+</div>
+</div>
+<!-- Stat 2 -->
+<div class="bg-surface-container-low/50 p-4 rounded-3xl flex items-center gap-4 border border-white/50">
+<div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-emerald-600 shadow-sm">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div>
+<p class="text-2xl font-bold text-on-surface">6h 45m</p>
+<p class="text-[11px] font-semibold text-slate-500 uppercase">Tiempo</p>
+</div>
+</div>
+</div>
+<!-- Active Alert / Call to Action -->
+<div class="mt-6 bg-gradient-to-r from-emerald-600 to-primary-container p-5 rounded-3xl flex items-center justify-between shadow-xl shadow-emerald-500/20">
+<div class="flex items-center gap-4">
+<div class="bg-white/20 p-2 rounded-xl text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">electric_car</span>
+</div>
+<div>
+<p class="text-white font-bold text-sm">Próximo Turno Premium</p>
+<p class="text-emerald-100 text-xs opacity-80">Zona Cocheros • +20% Tarifa</p>
+</div>
+</div>
+<button class="bg-white text-emerald-700 px-4 py-2 rounded-xl text-xs font-bold shadow-md active:scale-95 transition-transform">
+                        Ver Detalles
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-t-[2rem] z-50 border-t border-emerald-500/10 shadow-[0px_-10px_30px_rgba(18,28,42,0.04)]">
+<!-- Explorar -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-2 hover:text-emerald-500 transition-all active:-translate-y-1" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[11px] font-medium">Explorar</span>
+</a>
+<!-- Viajes (Active) -->
+<a class="flex flex-col items-center justify-center bg-gradient-to-br from-emerald-600 to-emerald-400 text-white rounded-2xl px-5 py-2.5 shadow-lg shadow-emerald-500/20 active:-translate-y-1 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">local_taxi</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[11px] font-medium">Viajes</span>
+</a>
+<!-- Billetera -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-2 hover:text-emerald-500 transition-all active:-translate-y-1" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[11px] font-medium">Billetera</span>
+</a>
+<!-- Perfil -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-2 hover:text-emerald-500 transition-all active:-translate-y-1" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[11px] font-medium">Perfil</span>
+</a>
+</nav>
+</body></html>

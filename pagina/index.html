@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MELGARVIAJA - Tu transporte local en Melgar y Veredas</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <!-- Estilos externos -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 overflow-x-hidden">
+
+  <!-- Header -->
+  <header class="sticky top-0 bg-white/80 backdrop-blur-md border-b border-slate-100 z-50">
+    <div class="container mx-auto px-5 py-4 flex justify-between items-center">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-emerald-600 font-bold">rocket_launch</span>
+        <span class="font-extrabold text-xl tracking-tighter text-slate-900">MELGAR<span class="text-emerald-600">VIAJA</span></span>
+      </div>
+      <!-- Botón de login CORREGIDO - Ahora es un enlace directo -->
+      <a href="login.html" class="bg-emerald-600 text-white px-5 py-2.5 rounded-full font-bold text-sm hover:bg-emerald-700 transition-colors shadow-lg shadow-emerald-100 inline-block">
+        Iniciar Sesión
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative bg-slate-950 text-white pt-20 pb-24 px-6 overflow-hidden">
+    <div class="absolute inset-0 opacity-20">
+      <div class="absolute top-[-10%] left-[-10%] w-72 h-72 bg-emerald-500 rounded-full blur-[120px]"></div>
+      <div class="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-blue-500 rounded-full blur-[150px]"></div>
+    </div>
+    <div class="relative z-10 max-w-2xl mx-auto text-center">
+      <span class="inline-block bg-emerald-500/10 text-emerald-400 px-4 py-1.5 rounded-full text-xs font-bold mb-6 border border-emerald-500/20 uppercase tracking-widest">Transporte Local y Veredal</span>
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-6 leading-tight">Tu transporte de confianza en Melgar y veredas cercanas</h1>
+      <p class="text-slate-400 text-lg mb-10 max-w-lg mx-auto">Viajes rápidos a Cocheros, Termales, veredas y municipios vecinos como Carmen de Apicalá o Girardot.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <button id="pedirViajeBtn" class="w-full sm:w-auto bg-emerald-500 text-slate-950 px-8 py-4 rounded-2xl font-bold text-lg hover:bg-emerald-400 transition-all transform hover:-translate-y-1 shadow-xl shadow-emerald-500/20">
+          Pedir viaje ahora
+        </button>
+        <button id="verTarifasBtn" class="w-full sm:w-auto bg-slate-800/50 backdrop-blur border border-slate-700 text-white px-8 py-4 rounded-2xl font-bold text-lg hover:bg-slate-700 transition-all">
+          Ver Tarifas Locales
+        </button>
+      </div>
+    </div>
+  </section>
+
+  
+<!-- Booking Tool / Price Calc -->
+<section class="relative -mt-12 px-5 z-20">
+    <div class="max-w-xl mx-auto glass-card p-9 rounded-3xl shadow-2xl border border-slate-100">
+        <h3 class="text-lg font-bold mb-6 flex items-center gap-2">
+            <span class="material-symbols-outlined text-emerald-600">route</span>
+            Busca tu ruta
+        </h3>
+        <div class="space-y-4">
+            <!-- Selección de Ruta -->
+            <div class="relative">
+                <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-emerald-500 text-lg">explore</span>
+                <select id="rutaSelect" class="w-full pl-12 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none appearance-none cursor-pointer">
+                    <option value="">Seleccionar ruta</option>
+                </select>
+            </div>
+            
+            <!-- Rango de precios -->
+            <div class="flex items-center justify-between p-4 bg-emerald-50 rounded-xl">
+                <span class="text-emerald-800 font-bold">Rango de tarifa:</span>
+                <span id="rangoPrecio" class="text-emerald-600 font-extrabold text-lg">$0 - $0</span>
+            </div>
+            
+            <!-- Duración estimada -->
+            <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl">
+                <span class="text-slate-600 font-bold">Duración estimada:</span>
+                <span id="duracion" class="text-slate-700 font-semibold">-- minutos</span>
+            </div>
+            
+            <button id="verViajesBtn" class="w-full mt-2 py-3 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition-colors shadow-md">
+                Ver viajes disponibles
+            </button>
+        </div>
+    </div>
+</section>
+
+  <!-- Services Section -->
+  <main class="container mx-auto px-5 py-20 space-y-20">
+    <section>
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-extrabold mb-3">Servicios pensados para el pueblo</h2>
+        <p class="text-slate-500">Moverse por Melgar y sus alrededores nunca fue tan fácil y seguro.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl transition-shadow group">
+          <div class="w-14 h-14 bg-emerald-100 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-emerald-600 text-3xl">local_taxi</span>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Viajes Cortos</h3>
+          <p class="text-sm text-slate-500 mb-6 leading-relaxed">Mandados, vueltas en el centro o visitas rápidas. Movilidad ágil dentro del casco urbano.</p>
+          <button id="solicitarCortos" class="w-full py-3 text-emerald-600 font-bold border border-emerald-100 rounded-xl hover:bg-emerald-50 transition-colors">Solicitar</button>
+        </div>
+        <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl transition-shadow group">
+          <div class="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-blue-600 text-3xl">cottage</span>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Traslados a Fincas</h3>
+          <p class="text-sm text-slate-500 mb-6 leading-relaxed">Llegamos a todas las veredas y fincas aledañas. Espacio para tu equipaje y familia.</p>
+          <button id="solicitarFincas" class="w-full py-3 text-blue-600 font-bold border border-blue-100 rounded-xl hover:bg-blue-50 transition-colors">Solicitar</button>
+        </div>
+        <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl transition-shadow group">
+          <div class="w-14 h-14 bg-orange-100 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-orange-600 text-3xl">distance</span>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Municipios Vecinos</h3>
+          <p class="text-sm text-slate-500 mb-6 leading-relaxed">¿Vas para Girardot o El Carmen? Te llevamos con tarifas fijas y conductores conocidos.</p>
+          <button id="solicitarVecinos" class="w-full py-3 text-orange-600 font-bold border border-orange-100 rounded-xl hover:bg-orange-50 transition-colors">Solicitar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-slate-900 rounded-[2.5rem] overflow-hidden p-1">
+      <div class="bg-slate-800 rounded-[2.2rem] p-8 md:p-12 text-white flex flex-col md:flex-row items-center gap-10">
+        <div class="flex-1 space-y-6">
+          <div class="inline-flex items-center gap-2 text-emerald-400 font-bold text-sm tracking-widest uppercase">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            Siempre Cerca de Ti
+          </div>
+          <h3 class="text-3xl md:text-4xl font-bold">Llegamos a donde otros no entran</h3>
+          <p class="text-slate-400 leading-relaxed text-lg">Conocemos cada calle de Melgar y cada trocha de sus veredas. Operamos 24/7 en los puntos clave de nuestra región.</p>
+          <ul class="grid grid-cols-2 gap-4 text-sm font-semibold">
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-400 text-lg">check_circle</span> Carmen de Apicalá</li>
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-400 text-lg">check_circle</span> Girardot</li>
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-400 text-lg">check_circle</span> Vereda La Cajita</li>
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-400 text-lg">check_circle</span> Vereda Chimbi</li>
+          </ul>
+        </div>
+        <div class="flex-1 w-full relative">
+          <div class="aspect-square bg-slate-700/50 rounded-3xl border border-slate-600 flex items-center justify-center overflow-hidden">
+            <span class="material-symbols-outlined text-slate-500 text-9xl">near_me</span>
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-100 py-16 px-6">
+    <div class="container mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+        <div class="space-y-6">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-emerald-600 font-bold">rocket_launch</span>
+            <span class="font-extrabold text-xl tracking-tighter text-slate-900">MELGAR<span class="text-emerald-600">VIAJA</span></span>
+          </div>
+          <p class="text-slate-500 text-sm leading-relaxed max-w-xs">La plataforma de movilidad local diseñada por y para la gente de Melgar.</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-900 mb-6">Nuestros Viajes</h4>
+          <ul class="text-slate-500 text-sm space-y-4 font-medium">
+            <li><a id="linkRutasVeredales" class="hover:text-emerald-600 transition-colors cursor-pointer">Rutas Veredales</a></li>
+            <li><a id="linkTrasladosFincas" class="hover:text-emerald-600 transition-colors cursor-pointer">Traslados a Fincas</a></li>
+            <li><a id="linkViajesInter" class="hover:text-emerald-600 transition-colors cursor-pointer">Viajes Intermunicipales</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-900 mb-6">Comunidad</h4>
+          <ul class="text-slate-500 text-sm space-y-4 font-medium">
+            <li><a id="linkConductores" class="hover:text-emerald-600 transition-colors cursor-pointer">Conductores Locales</a></li>
+            <li><a id="linkSeguridad" class="hover:text-emerald-600 transition-colors cursor-pointer">Seguridad del Pasajero</a></li>
+            <li><a id="linkContacto" class="hover:text-emerald-600 transition-colors cursor-pointer">Habla con nosotros</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-slate-100 pt-8 flex flex-col md:flex-row justify-between items-center gap-6">
+        <p class="text-slate-400 text-sm">© 2024 MELGARVIAJA. Movilidad Segura S.A.S.</p>
+        <div class="flex gap-6">
+          <a id="socialPublic" class="text-slate-400 hover:text-emerald-600 transition-colors cursor-pointer"><span class="material-symbols-outlined">public</span></a>
+          <a id="socialFacebook" class="text-slate-400 hover:text-emerald-600 transition-colors cursor-pointer"><span class="material-symbols-outlined">facebook</span></a>
+          <a id="socialShare" class="text-slate-400 hover:text-emerald-600 transition-colors cursor-pointer"><span class="material-symbols-outlined">share</span></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a id="whatsappBtn" class="btn-whatsapp" href="#" target="_blank">
+    <svg fill="white" height="30" viewBox="0 0 16 16" width="30" xmlns="http://www.w3.org/2000/svg">
+      <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93a7.898 7.898 0 0 0-2.327-5.607zM7.994 14.52a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"></path>
+    </svg>
+  </a>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // ===== ELEMENTOS DE LA CALCULADORA =====
+        const rutaSelect = document.getElementById('rutaSelect');
+        const rangoPrecio = document.getElementById('rangoPrecio');
+        const duracionSpan = document.getElementById('duracion');
+        const verViajesBtn = document.getElementById('verViajesBtn');
+
+        // ===== FUNCIÓN PARA MOSTRAR MENSAJES =====
+        function showMessage(msg, isError = false) {
+            alert(msg);
+        }
+
+        // ===== CARGAR RUTAS =====
+        function cargarRutas() {
+            fetch('backend/obtener_rutas.php')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success && data.rutas.length > 0) {
+                        rutaSelect.innerHTML = '<option value="">Seleccionar ruta</option>';
+                        data.rutas.forEach(ruta => {
+                            rutaSelect.innerHTML += `<option value="${ruta.id_ruta}" data-duracion="${ruta.duracion_estimada}" data-origen="${ruta.origen}" data-destino="${ruta.destino}">
+                                ${ruta.origen} → ${ruta.destino}
+                            </option>`;
+                        });
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        }
+
+        // ===== CARGAR RANGO DE PRECIO =====
+        function cargarRangoPrecio() {
+            const id_ruta = rutaSelect.value;
+            const selectedOption = rutaSelect.options[rutaSelect.selectedIndex];
+            const duracion = selectedOption?.getAttribute('data-duracion') || '--';
+            
+            if (!id_ruta) {
+                rangoPrecio.textContent = '$0 - $0';
+                duracionSpan.textContent = '-- minutos';
+                return;
+            }
+            
+            duracionSpan.textContent = `${duracion} minutos`;
+            
+            fetch(`backend/obtener_precio_rango.php?id_ruta=${id_ruta}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const minFormateado = new Intl.NumberFormat('es-CO').format(data.precio_min);
+                        const maxFormateado = new Intl.NumberFormat('es-CO').format(data.precio_max);
+                        rangoPrecio.textContent = `$${minFormateado} - $${maxFormateado}`;
+                    } else {
+                        rangoPrecio.textContent = 'No disponible';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    rangoPrecio.textContent = 'Error';
+                });
+        }
+
+        // ===== VER VIAJES DISPONIBLES =====
+        function verViajesDisponibles() {
+            const id_ruta = rutaSelect.value;
+            if (!id_ruta) {
+                alert('Por favor selecciona una ruta');
+                return;
+            }
+            window.location.href = `viajes_disponibles.html?id_ruta=${id_ruta}`;
+        }
+
+        // ===== SOLICITAR VIAJE (para botones de servicios) =====
+        function solicitarViaje(tipo, origen, destino, precio) {
+            fetch('backend/verificar_sesion.php')
+                .then(res => res.json())
+                .then(data => {
+                    if (!data.logueado) {
+                        if (confirm('Debes iniciar sesión para solicitar un viaje. ¿Ir al login?')) {
+                            window.location.href = 'login.html';
+                        }
+                        return;
+                    }
+                    alert(`✅ Viaje ${tipo} solicitado: ${origen} → ${destino} por $${precio.toLocaleString('es-CO')}`);
+                })
+                .catch(() => {
+                    if (confirm('Debes iniciar sesión para solicitar un viaje. ¿Ir al login?')) {
+                        window.location.href = 'login.html';
+                    }
+                });
+        }
+
+        // ===== EVENTOS DE LA CALCULADORA =====
+        if (rutaSelect) {
+            rutaSelect.addEventListener('change', cargarRangoPrecio);
+        }
+        if (verViajesBtn) {
+            verViajesBtn.addEventListener('click', verViajesDisponibles);
+        }
+
+        // ===== BOTONES DE SERVICIOS =====
+        const btnCortos = document.getElementById('solicitarCortos');
+        if (btnCortos) {
+            btnCortos.addEventListener('click', () => solicitarViaje('Corto', 'Centro Melgar', 'Centro Melgar', 10000));
+        }
+        
+        const btnFincas = document.getElementById('solicitarFincas');
+        if (btnFincas) {
+            btnFincas.addEventListener('click', () => solicitarViaje('Traslado a Finca', 'Centro Melgar', 'Vereda La Cajita', 18000));
+        }
+        
+        const btnVecinos = document.getElementById('solicitarVecinos');
+        if (btnVecinos) {
+            btnVecinos.addEventListener('click', () => solicitarViaje('Municipio Vecino', 'Centro Melgar', 'Carmen de Apicalá', 25000));
+        }
+
+        const pedirViajeBtn = document.getElementById('pedirViajeBtn');
+        if (pedirViajeBtn) {
+            pedirViajeBtn.addEventListener('click', () => solicitarViaje('Rápido', 'Centro Melgar', 'Centro Melgar', 10000));
+        }
+
+        // ===== BOTÓN VER TARIFAS (SCROLL) =====
+        const verTarifasBtn = document.getElementById('verTarifasBtn');
+        if (verTarifasBtn) {
+            verTarifasBtn.addEventListener('click', () => {
+                const calculadora = document.querySelector('.glass-card');
+                if (calculadora) {
+                    calculadora.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        }
+
+        // ===== ENLACES DEL FOOTER =====
+        const mensajes = {
+            linkRutasVeredales: '🗺️ Próximamente: todas las rutas veredales con horarios y paradas.',
+            linkTrasladosFincas: '🏞️ Traslados a fincas: tarifas especiales y vehículos 4x4 disponibles.',
+            linkViajesInter: '🚌 Viajes intermunicipales: conoce los destinos y horarios.',
+            linkConductores: '👨‍✈️ ¿Quieres ser conductor? Escríbenos al WhatsApp.',
+            linkSeguridad: '🛡️ Conductores verificados, seguro al pasajero y seguimiento en tiempo real.',
+            linkContacto: '📞 Contáctanos: hola@melgarviaja.com o WhatsApp.',
+            socialPublic: '🌐 www.melgarviaja.com',
+            socialFacebook: '📘 Síguenos en Facebook para promociones.',
+            socialShare: '🔗 Comparte MELGARVIAJA con tus amigos.'
+        };
+        
+        const links = ['linkRutasVeredales', 'linkTrasladosFincas', 'linkViajesInter', 'linkConductores', 'linkSeguridad', 'linkContacto', 'socialPublic', 'socialFacebook', 'socialShare'];
+        
+        links.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('click', () => alert(mensajes[id] || 'Próximamente disponible'));
+            }
+        });
+
+        // ===== WHATSAPP =====
+        const whatsappBtn = document.getElementById('whatsappBtn');
+        if (whatsappBtn) {
+            whatsappBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (confirm('¿Contactarnos por WhatsApp?')) {
+                    window.open('https://wa.me/573102111111?text=Hola%2C%20quiero%20solicitar%20un%20viaje%20con%20MELGARVIAJA', '_blank');
+                }
+            });
+        }
+
+        // ===== INICIALIZAR CALCULADORA =====
+        cargarRutas();
+    });
+</script>
+</body>
+</html>

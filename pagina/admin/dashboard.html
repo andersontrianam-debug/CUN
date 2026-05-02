@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin | MELGARVIAJA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background: #f1f5f9; }
+        .sidebar-item:hover { background: #e2e8f0; transform: translateX(5px); }
+        .active-sidebar { background: #10b981; color: white; }
+        .active-sidebar:hover { background: #059669; }
+    </style>
+</head>
+<body>
+
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="w-72 bg-white shadow-xl border-r border-slate-200 flex flex-col">
+            <div class="p-6 border-b border-slate-200">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-emerald-600 text-3xl">admin_panel_settings</span>
+                    <span class="font-extrabold text-xl">MELGAR<span class="text-emerald-600">VIAJA</span></span>
+                </div>
+                <p class="text-xs text-slate-500 mt-2">Panel de Administración</p>
+            </div>
+            
+            <nav class="flex-1 p-4 space-y-2">
+                <button onclick="cargarSeccion('dashboard')" id="btnDashboard" class="sidebar-item w-full text-left px-4 py-3 rounded-xl flex items-center gap-3 transition-all active-sidebar">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span>Dashboard</span>
+                </button>
+                <button onclick="cargarSeccion('usuarios')" id="btnUsuarios" class="sidebar-item w-full text-left px-4 py-3 rounded-xl flex items-center gap-3 transition-all text-slate-700">
+                    <span class="material-symbols-outlined">people</span>
+                    <span>Gestionar Usuarios</span>
+                </button>
+                <button onclick="cargarSeccion('viajes')" id="btnViajes" class="sidebar-item w-full text-left px-4 py-3 rounded-xl flex items-center gap-3 transition-all text-slate-700">
+                    <span class="material-symbols-outlined">local_taxi</span>
+                    <span>Gestionar Viajes</span>
+                </button>
+                <button onclick="cargarSeccion('tarifas')" id="btnTarifas" class="sidebar-item w-full text-left px-4 py-3 rounded-xl flex items-center gap-3 transition-all text-slate-700">
+                    <span class="material-symbols-outlined">price_check</span>
+                    <span>Gestionar Tarifas</span>
+                </button>
+                <button onclick="cargarSeccion('conductores')" id="btnConductores" class="sidebar-item w-full text-left px-4 py-3 rounded-xl flex items-center gap-3 transition-all text-slate-700">
+                    <span class="material-symbols-outlined">badge</span>
+                    <span>Verificar Conductores</span>
+                </button>
+            </nav>
+            
+            <div class="p-4 border-t border-slate-200">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center">
+                        <span class="material-symbols-outlined text-emerald-600">admin_panel_settings</span>
+                    </div>
+                    <div class="flex-1">
+                        <p id="adminName" class="text-sm font-bold">Administrador</p>
+                        <p class="text-xs text-slate-500">admin@melgarviaja.com</p>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="w-full bg-red-500 text-white px-4 py-2 rounded-xl text-sm font-bold hover:bg-red-600 transition">
+                    Cerrar Sesión
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto">
+            <div class="p-8" id="contenidoPrincipal">
+                <!-- El contenido se carga dinámicamente -->
+                <div class="text-center py-20">
+                    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-600 mx-auto"></div>
+                    <p class="mt-4 text-slate-500">Cargando panel...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let seccionActual = 'dashboard';
+
+        // Verificar sesión de administrador
+        fetch('../backend/verificar_admin.php')
+            .then(res => res.json())
+            .then(data => {
+                if (!data.es_admin) {
+                    window.location.href = '../login.html';
+                } else {
+                    document.getElementById('adminName').textContent = data.nombre;
+                    cargarSeccion('dashboard');
+                }
+            });
+
+        function cargarSeccion(seccion) {
+            seccionActual = seccion;
+            
+            // Actualizar estilos del sidebar
+            document.querySelectorAll('.sidebar-item').forEach(btn => {
+                btn.classList.remove('active-sidebar');
+                btn.classList.add('text-slate-700');
+            });
+            const btnActivo = document.getElementById(`btn${seccion.charAt(0).toUpperCase() + seccion.slice(1)}`);
+            if (btnActivo) {
+                btnActivo.classList.add('active-sidebar');
+                btnActivo.classList.remove('text-slate-700');
+            }
+            
+            // Cargar contenido según la sección
+            switch(seccion) {
+                case 'dashboard':
+                    cargarDashboard();
+                    break;
+                case 'usuarios':
+                    cargarUsuarios();
+                    break;
+                case 'viajes':
+                    cargarViajes();
+                    break;
+                case 'tarifas':
+                    cargarTarifas();
+                    break;
+                case 'conductores':
+                    cargarConductores();
+                    break;
+            }
+        }
+
+        function cargarDashboard() {
+            fetch('../backend/admin_dashboard.php')
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById('contenidoPrincipal').innerHTML = `
+                        <h1 class="text-2xl font-bold mb-6">Dashboard</h1>
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                                <span class="material-symbols-outlined text-3xl text-emerald-600">people</span>
+                                <p class="text-2xl font-bold mt-2">${data.total_usuarios}</p>
+                                <p class="text-sm text-slate-500">Usuarios registrados</p>
+                            </div>
+                            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                                <span class="material-symbols-outlined text-3xl text-blue-600">directions_car</span>
+                                <p class="text-2xl font-bold mt-2">${data.total_viajes}</p>
+                                <p class="text-sm text-slate-500">Viajes totales</p>
+                            </div>
+                            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                                <span class="material-symbols-outlined text-3xl text-yellow-600">pending</span>
+                                <p class="text-2xl font-bold mt-2">${data.viajes_pendientes}</p>
+                                <p class="text-sm text-slate-500">Viajes pendientes</p>
+                            </div>
+                            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                                <span class="material-symbols-outlined text-3xl text-green-600">attach_money</span>
+                                <p class="text-2xl font-bold mt-2">$${parseInt(data.ganancias_totales).toLocaleString('es-CO')}</p>
+                                <p class="text-sm text-slate-500">Ganancias totales</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                            <h2 class="text-lg font-bold mb-4">Últimos viajes</h2>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm">
+                                    <thead class="border-b border-slate-200">
+                                        <tr class="text-left">
+                                            <th class="py-2">ID</th>
+                                            <th>Origen</th>
+                                            <th>Destino</th>
+                                            <th>Precio</th>
+                                            <th>Estado</th>
+                                            <th>Fecha</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${data.ultimos_viajes.map(v => `
+                                            <tr class="border-b border-slate-100">
+                                                <td class="py-2">${v.id_viaje}</td>
+                                                <td>${v.origen_texto}</td>
+                                                <td>${v.destino_texto}</td>
+                                                <td>$${parseInt(v.precio_final).toLocaleString('es-CO')}</td>
+                                                <td><span class="px-2 py-1 rounded-full text-xs ${v.estado === 'pendiente' ? 'bg-yellow-100 text-yellow-700' : 'bg-green-100 text-green-700'}">${v.estado}</span></td>
+                                                <td>${v.fecha_solicitud}</td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `;
+                });
+        }
+
+        function cargarUsuarios() {
+            fetch('../backend/admin_usuarios.php')
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById('contenidoPrincipal').innerHTML = `
+                        <div class="flex justify-between items-center mb-6">
+                            <h1 class="text-2xl font-bold">Gestionar Usuarios</h1>
+                            <button onclick="mostrarModalUsuario()" class="bg-emerald-600 text-white px-4 py-2 rounded-xl text-sm font-bold hover:bg-emerald-700">
+                                + Nuevo Usuario
+                            </button>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                            <table class="w-full text-sm">
+                                <thead class="bg-slate-50 border-b border-slate-200">
+                                    <tr class="text-left">
+                                        <th class="p-4">ID</th>
+                                        <th>Nombre</th>
+                                        <th>Email</th>
+                                        <th>Teléfono</th>
+                                        <th>Rol</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${data.usuarios.map(u => `
+                                        <tr class="border-b border-slate-100 hover:bg-slate-50">
+                                            <td class="p-4">${u.id_usuario}</td>
+                                            <td>${u.nombre_completo}</td>
+                                            <td>${u.email}</td>
+                                            <td>${u.telefono}</td>
+                                            <td>
+                                                <select onchange="cambiarRol(${u.id_usuario}, this.value)" class="px-2 py-1 rounded-lg text-xs border border-slate-300">
+                                                    <option value="pasajero" ${u.rol === 'pasajero' ? 'selected' : ''}>Pasajero</option>
+                                                    <option value="conductor" ${u.rol === 'conductor' ? 'selected' : ''}>Conductor</option>
+                                                    <option value="admin" ${u.rol === 'admin' ? 'selected' : ''}>Administrador</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <button onclick="eliminarUsuario(${u.id_usuario})" class="text-red-600 hover:text-red-800">
+                                                    <span class="material-symbols-outlined text-sm">delete</span>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                });
+        }
+
+        function cargarViajes() {
+            fetch('../backend/admin_viajes.php')
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById('contenidoPrincipal').innerHTML = `
+                        <h1 class="text-2xl font-bold mb-6">Gestionar Viajes</h1>
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                            <table class="w-full text-sm">
+                                <thead class="bg-slate-50 border-b border-slate-200">
+                                    <tr class="text-left">
+                                        <th class="p-4">ID</th>
+                                        <th>Pasajero</th>
+                                        <th>Origen</th>
+                                        <th>Destino</th>
+                                        <th>Precio</th>
+                                        <th>Estado</th>
+                                        <th>Conductor</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${data.viajes.map(v => `
+                                        <tr class="border-b border-slate-100 hover:bg-slate-50">
+                                            <td class="p-4">${v.id_viaje}</td>
+                                            <td>${v.pasajero_nombre}</td>
+                                            <td>${v.origen_texto}</td>
+                                            <td>${v.destino_texto}</td>
+                                            <td>$${parseInt(v.precio_final).toLocaleString('es-CO')}</td>
+                                            <td>
+                                                <select onchange="cambiarEstadoViaje(${v.id_viaje}, this.value)" class="px-2 py-1 rounded-lg text-xs border border-slate-300">
+                                                    <option value="pendiente" ${v.estado === 'pendiente' ? 'selected' : ''}>Pendiente</option>
+                                                    <option value="asignado" ${v.estado === 'asignado' ? 'selected' : ''}>Asignado</option>
+                                                    <option value="completado" ${v.estado === 'completado' ? 'selected' : ''}>Completado</option>
+                                                    <option value="cancelado" ${v.estado === 'cancelado' ? 'selected' : ''}>Cancelado</option>
+                                                </select>
+                                            </td>
+                                            <td>${v.conductor_nombre || 'Sin asignar'}</td>
+                                            <td>
+                                                <button onclick="eliminarViaje(${v.id_viaje})" class="text-red-600 hover:text-red-800">
+                                                    <span class="material-symbols-outlined text-sm">delete</span>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                });
+        }
+
+        function cargarTarifas() {
+            fetch('../backend/admin_tarifas.php')
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById('contenidoPrincipal').innerHTML = `
+                        <div class="flex justify-between items-center mb-6">
+                            <h1 class="text-2xl font-bold">Gestionar Tarifas</h1>
+                            <button onclick="mostrarModalTarifa()" class="bg-emerald-600 text-white px-4 py-2 rounded-xl text-sm font-bold hover:bg-emerald-700">
+                                + Nueva Tarifa
+                            </button>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                            <table class="w-full text-sm">
+                                <thead class="bg-slate-50 border-b border-slate-200">
+                                    <tr class="text-left">
+                                        <th class="p-4">ID</th>
+                                        <th>Origen</th>
+                                        <th>Destino</th>
+                                        <th>Precio</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${data.tarifas.map(t => `
+                                        <tr class="border-b border-slate-100 hover:bg-slate-50">
+                                            <td class="p-4">${t.id_tarifa}</td>
+                                            <td>${t.origen}</td>
+                                            <td>${t.destino}</td>
+                                            <td>$${parseInt(t.precio).toLocaleString('es-CO')}</td>
+                                            <td>
+                                                <button onclick="eliminarTarifa(${t.id_tarifa})" class="text-red-600 hover:text-red-800">
+                                                    <span class="material-symbols-outlined text-sm">delete</span>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                });
+        }
+
+        function cargarConductores() {
+            fetch('../backend/admin_conductores.php')
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById('contenidoPrincipal').innerHTML = `
+                        <h1 class="text-2xl font-bold mb-6">Verificar Conductores</h1>
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                            <table class="w-full text-sm">
+                                <thead class="bg-slate-50 border-b border-slate-200">
+                                    <tr class="text-left">
+                                        <th class="p-4">ID</th>
+                                        <th>Nombre</th>
+                                        <th>Email</th>
+                                        <th>Teléfono</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${data.conductores.map(c => `
+                                        <tr class="border-b border-slate-100 hover:bg-slate-50">
+                                            <td class="p-4">${c.id_usuario}</td>
+                                            <td>${c.nombre_completo}</td>
+                                            <td>${c.email}</td>
+                                            <td>${c.telefono}</td>
+                                            <td>
+                                                <span class="px-2 py-1 rounded-full text-xs ${c.verificado ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'}">
+                                                    ${c.verificado ? 'Verificado' : 'Pendiente'}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                ${!c.verificado ? `<button onclick="verificarConductor(${c.id_usuario})" class="bg-emerald-600 text-white px-3 py-1 rounded-lg text-xs hover:bg-emerald-700">Verificar</button>` : ''}
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                });
+        }
+
+        // Funciones de acciones (se definen globalmente)
+        window.cambiarRol = function(id, rol) {
+            fetch('../backend/admin_cambiar_rol.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id_usuario: id, rol: rol })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert(data.message);
+                if (data.success) cargarUsuarios();
+            });
+        }
+
+        window.eliminarUsuario = function(id) {
+            if (confirm('¿Eliminar este usuario?')) {
+                fetch('../backend/admin_eliminar_usuario.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id_usuario: id })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    alert(data.message);
+                    if (data.success) cargarUsuarios();
+                });
+            }
+        }
+
+        window.cambiarEstadoViaje = function(id, estado) {
+            fetch('../backend/admin_cambiar_estado_viaje.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id_viaje: id, estado: estado })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert(data.message);
+                if (data.success) cargarViajes();
+            });
+        }
+
+        window.eliminarViaje = function(id) {
+            if (confirm('¿Eliminar este viaje?')) {
+                fetch('../backend/admin_eliminar_viaje.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id_viaje: id })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    alert(data.message);
+                    if (data.success) cargarViajes();
+                });
+            }
+        }
+
+        window.eliminarTarifa = function(id) {
+            if (confirm('¿Eliminar esta tarifa?')) {
+                fetch('../backend/admin_eliminar_tarifa.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id_tarifa: id })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    alert(data.message);
+                    if (data.success) cargarTarifas();
+                });
+            }
+        }
+
+        window.verificarConductor = function(id) {
+            fetch('../backend/admin_verificar_conductor.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id_usuario: id })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert(data.message);
+                if (data.success) cargarConductores();
+            });
+        }
+
+        window.mostrarModalUsuario = function() {
+            const nombre = prompt('Nombre completo:');
+            const email = prompt('Email:');
+            const telefono = prompt('Teléfono:');
+            const password = prompt('Contraseña:');
+            const rol = prompt('Rol (pasajero/conductor/admin):');
+            
+            if (nombre && email && telefono && password && rol) {
+                fetch('../backend/admin_crear_usuario.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nombre, email, telefono, password, rol })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    alert(data.message);
+                    if (data.success) cargarUsuarios();
+                });
+            }
+        }
+
+        window.mostrarModalTarifa = function() {
+            const origen = prompt('Origen:');
+            const destino = prompt('Destino:');
+            const precio = prompt('Precio:');
+            
+            if (origen && destino && precio) {
+                fetch('../backend/admin_crear_tarifa.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ origen, destino, precio })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    alert(data.message);
+                    if (data.success) cargarTarifas();
+                });
+            }
+        }
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            fetch('../backend/logout.php')
+                .then(() => window.location.href = '../login.html');
+        });
+    </script>
+</body>
+</html>

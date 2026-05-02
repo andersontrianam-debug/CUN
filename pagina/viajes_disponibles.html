@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viajes Disponibles | MELGARVIAJA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background: #f8fafc; }
+    </style>
+</head>
+<body class="bg-slate-50">
+
+    <header class="bg-white shadow-sm border-b border-slate-200 sticky top-0 z-50">
+        <div class="container mx-auto px-5 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 no-underline">
+                <span class="material-symbols-outlined text-emerald-600">directions_car</span>
+                <span class="font-extrabold text-xl">MELGAR<span class="text-emerald-600">VIAJA</span></span>
+            </a>
+            <div class="flex items-center gap-4">
+                <span id="userInfo" class="text-sm text-slate-600"></span>
+                <a href="login.html" id="loginLink" class="bg-emerald-600 text-white px-4 py-2 rounded-full text-sm font-bold hover:bg-emerald-700">Iniciar Sesión</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-5 py-8">
+        <h1 class="text-2xl font-bold mb-2">Viajes Disponibles</h1>
+        <p id="rutaInfo" class="text-slate-500 mb-6">Cargando...</p>
+        
+        <div id="viajesList" class="space-y-4">
+            <div class="text-center py-10">
+                <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-600 mx-auto"></div>
+                <p class="mt-2 text-slate-500">Cargando viajes...</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const id_ruta = urlParams.get('id_ruta');
+        
+        // Verificar sesión
+        fetch('backend/verificar_sesion.php')
+            .then(res => res.json())
+            .then(data => {
+                if (data.logueado) {
+                    document.getElementById('userInfo').innerHTML = `Hola, ${data.usuario.nombre}`;
+                    document.getElementById('loginLink').innerHTML = 'Mi Cuenta';
+                    document.getElementById('loginLink').href = data.usuario.es_conductor ? 'conductor/dashboard.html' : 'pasajero/dashboard.html';
+                }
+            });
+        
+        // Cargar información de la ruta
+        fetch(`backend/obtener_ruta_por_id.php?id_ruta=${id_ruta}`)
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('rutaInfo').innerHTML = `${data.origen} → ${data.destino} • Duración: ${data.duracion_estimada} minutos`;
+                }
+            });
+        
+        // Cargar viajes disponibles
+        fetch(`backend/obtener_viajes_por_ruta.php?id_ruta=${id_ruta}`)
+            .then(res => res.json())
+            .then(data => {
+                const container = document.getElementById('viajesList');
+                if (data.success && data.viajes.length > 0) {
+                    container.innerHTML = data.viajes.map(viaje => `
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 hover:shadow-md transition">
+                            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="material-symbols-outlined text-emerald-600">person</span>
+                                        <span class="font-semibold">Conductor: ${viaje.conductor}</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-sm text-slate-500">
+                                        <span class="material-symbols-outlined text-sm">schedule</span>
+                                        <span>${viaje.fecha_salida}</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-sm text-slate-500 mt-1">
+                                        <span class="material-symbols-outlined text-sm">event_seat</span>
+                                        <span>${viaje.asientos_disponibles} asientos disponibles</span>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-2xl font-bold text-emerald-600">$${parseInt(viaje.precio).toLocaleString('es-CO')}</p>
+                                    <button onclick="reservar(${viaje.id_viaje})" class="mt-2 bg-emerald-600 text-white px-6 py-2 rounded-full text-sm font-bold hover:bg-emerald-700 transition">
+                                        Reservar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    container.innerHTML = `
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 text-center">
+                            <span class="material-symbols-outlined text-5xl text-slate-300">directions_car_off</span>
+                            <p class="text-slate-500 mt-2">No hay viajes disponibles para esta ruta</p>
+                            <a href="index.html" class="inline-block mt-4 text-emerald-600 hover:underline">Volver al inicio</a>
+                        </div>
+                    `;
+                }
+            });
+        
+        function reservar(id_viaje) {
+            fetch('backend/verificar_sesion.php')
+                .then(res => res.json())
+                .then(data => {
+                    if (!data.logueado) {
+                        if (confirm('Debes iniciar sesión para reservar. ¿Ir al login?')) {
+                            window.location.href = 'login.html';
+                        }
+                        return;
+                    }
+                    
+                    const asientos = prompt('¿Cuántos asientos deseas reservar?', '1');
+                    if (asientos && parseInt(asientos) > 0) {
+                        fetch('backend/crear_reserva.php', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ id_viaje: id_viaje, cantidad_asientos: parseInt(asientos) })
+                        })
+                        .then(res => res.json())
+                        .then(result => {
+                            if (result.success) {
+                                alert('✅ Reserva creada exitosamente');
+                                location.reload();
+                            } else {
+                                alert('❌ ' + result.message);
+                            }
+                        });
+                    }
+                });
+        }
+    </script>
+</body>
+</html>

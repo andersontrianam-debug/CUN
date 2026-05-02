@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MelgarViaja - Iniciar Sesión o Registrarse</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <!-- Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <!-- Estilos externos (mismo style.css de antes) -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Tailwind Custom Config -->
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-background": "#121c2a",
+            "secondary": "#505f76",
+            "on-error-container": "#93000a",
+            "on-error": "#ffffff",
+            "inverse-surface": "#27313f",
+            "background": "#f8f9ff",
+            "tertiary-container": "#e29100",
+            "secondary-fixed-dim": "#b7c8e1",
+            "on-primary-container": "#00422b",
+            "tertiary-fixed": "#ffddb8",
+            "secondary-fixed": "#d3e4fe",
+            "on-secondary-fixed": "#0b1c30",
+            "surface-container-high": "#dee9fc",
+            "on-secondary-container": "#54647a",
+            "on-tertiary-fixed": "#2a1700",
+            "on-secondary-fixed-variant": "#38485d",
+            "on-primary-fixed": "#002113",
+            "outline": "#6c7a71",
+            "surface-container": "#e6eeff",
+            "outline-variant": "#bbcabf",
+            "on-primary": "#ffffff",
+            "error-container": "#ffdad6",
+            "surface-tint": "#006c49",
+            "surface-container-low": "#eff4ff",
+            "on-surface": "#121c2a",
+            "on-surface-variant": "#3c4a42",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#d9e3f6",
+            "inverse-on-surface": "#eaf1ff",
+            "surface-dim": "#d0dbed",
+            "error": "#ba1a1a",
+            "secondary-container": "#d0e1fb",
+            "on-tertiary-fixed-variant": "#653e00",
+            "surface-variant": "#d9e3f6",
+            "on-tertiary-container": "#523200",
+            "primary-fixed-dim": "#4edea3",
+            "surface-bright": "#f8f9ff",
+            "on-primary-fixed-variant": "#005236",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed": "#6ffbbe",
+            "tertiary": "#855300",
+            "surface": "#f8f9ff",
+            "primary": "#006c49",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed-dim": "#ffb95f",
+            "inverse-primary": "#4edea3",
+            "primary-container": "#10b981"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "fontFamily": {
+            "headline": ["Plus Jakarta Sans"],
+            "body": ["Manrope"],
+            "label": ["Manrope"]
+          }
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col items-center overflow-x-hidden">
+
+  <!-- Header (igual que antes) -->
+  <header class="w-full pt-12 pb-8 px-8 relative overflow-hidden">
+    <div class="absolute top-0 right-0 -mr-12 -mt-12 w-64 h-64 opacity-10 rotate-12 pointer-events-none">
+      <img alt="" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEQLWxfksTP54f0LmsdFwJeaeE8SiS54X7gWI7_XYV27Ak4ZXXmwmEG3EpEuDWz8y6Gn8w1Wl4X60SGWohLcU4cMl8DhJtr1jpd95WQeAIyQNuBO964jYaTcTFp6PXJgfcszQPSw8cKAR8xnJi8aqYNVm3bzT-fqcdCpiEbPiRTwjqfqzebnWYq2b5dyDTy9nZySmQbDozd27KzlzCURh9-R3Q3I1SaqiONElKdX_PefavgJ5zVN4T23ZRFefNEHCRJR1rutF4Wg">
+    </div>
+    <div class="relative z-10 flex flex-col items-center text-center">
+      <div class="mb-2 p-3 bg-primary-container/10 rounded-2xl">
+        <span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">eco</span>
+      </div>
+      <a href="index.html" class="no-underline">
+    <h1 class="font-headline font-extrabold text-3xl tracking-tight text-primary">MelgarViaja</h1>
+</a>
+      <p class="text-secondary text-sm mt-1 max-w-[200px]">Explora el paraíso con total comodidad.</p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="w-full max-w-md px-6 pb-12 flex-grow">
+    <!-- Tabs -->
+    <div class="bg-surface-container-low p-1.5 rounded-2xl flex items-center mb-8 shadow-sm">
+      <button class="flex-1 py-3 text-sm font-bold rounded-xl transition-all duration-300 bg-white shadow-sm text-primary" id="login-tab">Iniciar Sesión</button>
+      <button class="flex-1 py-3 text-sm font-bold rounded-xl transition-all duration-300 text-secondary hover:text-primary-fixed-variant" id="signup-tab">Registrarse</button>
+    </div>
+
+    <!-- Login Form -->
+    <div class="space-y-6" id="login-form">
+      <div class="space-y-4">
+        <div class="space-y-4">
+          <!-- Identity Toggle -->
+          <div class="flex gap-2 p-1 bg-surface-container-low rounded-xl w-fit mx-auto mb-4">
+            <button class="px-4 py-1.5 text-[10px] font-bold rounded-lg bg-white shadow-sm text-primary transition-all" id="toggle-phone">TELÉFONO</button>
+            <button class="px-4 py-1.5 text-[10px] font-bold rounded-lg text-secondary hover:text-primary transition-all" id="toggle-email">CORREO</button>
+          </div>
+          <!-- Phone Input -->
+          <div class="group" id="phone-input-container">
+            <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1.5 ml-1">Número de Teléfono</label>
+            <div class="flex gap-2">
+              <div class="flex items-center gap-1 bg-surface-container-lowest px-3 py-4 rounded-xl border border-transparent shadow-sm">
+                <span class="text-sm font-bold text-on-surface">+57</span>
+                <span class="material-symbols-outlined text-secondary text-sm">expand_more</span>
+              </div>
+              <input id="login-phone" class="flex-1 bg-surface-container-lowest px-4 py-4 rounded-xl border border-transparent focus:ring-0 focus:border-primary transition-all shadow-sm text-on-surface placeholder:text-outline/50" placeholder="300 000 0000" type="tel">
+            </div>
+          </div>
+          <!-- Email Input (hidden by default) -->
+          <div class="group hidden" id="email-input-container">
+            <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1.5 ml-1">Correo Electrónico</label>
+            <input id="login-email" class="w-full bg-surface-container-lowest px-4 py-4 rounded-xl border border-transparent focus:ring-0 focus:border-primary transition-all shadow-sm text-on-surface placeholder:text-outline/50" placeholder="ejemplo@correo.com" type="email">
+          </div>
+        </div>
+        <!-- Password Field -->
+        <div class="group">
+          <div class="flex justify-between items-center mb-1.5">
+            <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider ml-1">Contraseña</label>
+            <a id="forgot-password" class="text-xs font-bold text-primary hover:underline transition-all cursor-pointer">Olvidé mi contraseña</a>
+          </div>
+          <div class="relative">
+            <input id="login-password" class="w-full bg-surface-container-lowest px-4 py-4 rounded-xl border border-transparent focus:ring-0 focus:border-primary transition-all shadow-sm text-on-surface placeholder:text-outline/50" placeholder="••••••••" type="password">
+            <button id="toggle-password-visibility" class="absolute right-4 top-1/2 -translate-y-1/2 text-secondary">
+              <span class="material-symbols-outlined text-[20px]">visibility_off</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <button id="login-btn" class="w-full py-4 rounded-2xl bg-gradient-to-br from-primary to-primary-container text-white font-bold text-lg shadow-lg shadow-primary/20 active:scale-[0.98] transition-transform">Entrar</button>
+
+      <!-- Social Login -->
+      <div class="space-y-6 pt-2">
+        <div class="relative flex items-center justify-center">
+          <div class="w-full border-t border-outline-variant/30"></div>
+          <span class="bg-background px-4 text-xs font-bold text-outline uppercase tracking-widest absolute">o continuar con</span>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <button id="google-login" class="flex items-center justify-center gap-3 py-3.5 bg-surface-container-lowest rounded-2xl border border-outline-variant/20 shadow-sm hover:bg-surface-container-low transition-colors">
+            <img alt="Google" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDA1rtyVHQY-x-4znNLJDdBY6AgD11agGwxIzyox5xhMk06hG0GKqDRuDc-V0DZ6KxswtCwG3gdIvpxOyHDZjp0oOkD_ikEEVez2wHPRX_514vBxnjbOO0R0MgpLFBYw5Tu6KJ3499cu0PGJsF7waoX3J5ZGwEv2ioTO2vgBg3QkOAqHsxfnJj8RpSrO7vYr1cTdbZFps2DYsziHkxGlXgP_xrvCFNOmY4oavI5JrHd5l5haXCWH-jqLgToPSBxg-YB7DGh6Slp4A">
+            <span class="text-sm font-bold text-on-surface">Google</span>
+          </button>
+          <button id="apple-login" class="flex items-center justify-center gap-3 py-3.5 bg-surface-container-lowest rounded-2xl border border-outline-variant/20 shadow-sm hover:bg-surface-container-low transition-colors">
+            <img alt="Apple" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDg5hrL6gy87-31GlDo20xIDPqMlYLCD_2Zu5pmKgu8icrHTHa7vtD5EOBsjJ5KjGKOl2PiWdawfluVRH_anRhoqq9P3rA5lmj5XDzksmWMTY9sGt7ZRjQN6YBf6Jc4iHhbFnhnO7-y5G2EqD5xaQqVcSG-3qzUMOr72TiaSHV0MolBWogvAummINlttbHX0cDTZ8l0WjSldeT8UcZJZM5lwd1A95Wp-AmVr5rJ6TGICyjV6czbA_us-3V1VBTGlDM5linw3lIIiA">
+            <span class="text-sm font-bold text-on-surface">Apple</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Signup Form (hidden initially) -->
+    <div class="hidden space-y-5" id="registration-form">
+      <div class="space-y-4">
+        <div class="group">
+          <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1.5 ml-1">Nombre Completo</label>
+          <input id="signup-name" class="w-full bg-surface-container-lowest px-4 py-4 rounded-xl border border-transparent focus:ring-0 focus:border-primary transition-all shadow-sm text-on-surface" placeholder="Ej: Juan Pérez" type="text">
+        </div>
+        <div class="group">
+          <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1.5 ml-1">Correo Electrónico</label>
+          <input id="signup-email" class="w-full bg-surface-container-lowest px-4 py-4 rounded-xl border border-transparent focus:ring-0 focus:border-primary transition-all shadow-sm text-on-surface" placeholder="juan@ejemplo.com" type="email">
+        </div>
+        <div class="group">
+          <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1.5 ml-1">Número de Teléfono</label>
+          <div class="flex gap-2">
+            <div class="flex items-center gap-1 bg-surface-container-lowest px-3 py-4 rounded-xl border border-transparent shadow-sm">
+              <span class="text-sm font-bold text-on-surface">+57</span>
+            </div>
+            <input id="signup-phone" class="flex-1 bg-surface-container-lowest px-4 py-4 rounded-xl border border-transparent focus:ring-0 focus:border-primary transition-all shadow-sm" placeholder="300 000 0000" type="tel">
+          </div>
+        </div>
+        <div class="group">
+          <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1.5 ml-1">Contraseña</label>
+          <input id="signup-password" class="w-full bg-surface-container-lowest px-4 py-4 rounded-xl border border-transparent focus:ring-0 focus:border-primary transition-all shadow-sm text-on-surface" placeholder="Mínimo 8 caracteres" type="password">
+        </div>
+        <div class="group">
+          <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1.5 ml-1">Confirmar Contraseña</label>
+          <input id="signup-confirm-password" class="w-full bg-surface-container-lowest px-4 py-4 rounded-xl border border-transparent focus:ring-0 focus:border-primary transition-all shadow-sm text-on-surface" placeholder="••••••••" type="password">
+        </div>
+        <!-- Driver Toggle -->
+        <div class="flex items-center justify-between p-4 bg-emerald-50 rounded-2xl border border-primary/10 mt-2">
+          <div class="flex items-center gap-3">
+            <div class="p-2 bg-primary/10 rounded-lg text-primary">
+              <span class="material-symbols-outlined text-xl">steering_wheel</span>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-on-primary-container">Quiero ser conductor</p>
+              <p class="text-[11px] text-primary/70">Genera ingresos en tus viajes</p>
+            </div>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input id="driver-checkbox" class="sr-only peer" type="checkbox">
+            <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+          </label>
+        </div>
+      </div>
+      <button id="signup-btn" class="w-full py-4 rounded-2xl bg-gradient-to-br from-primary to-primary-container text-white font-bold text-lg shadow-lg shadow-primary/20 active:scale-[0.98] transition-transform">Crear Cuenta</button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full pb-10 px-8 text-center space-y-4">
+    <p class="text-xs text-secondary font-medium leading-relaxed">
+      Al continuar, aceptas nuestros <br>
+      <a id="terms-link" class="text-on-background font-bold hover:text-primary transition-colors cursor-pointer">Términos de Servicio</a> y 
+      <a id="privacy-link" class="text-on-background font-bold hover:text-primary transition-colors cursor-pointer">Política de Privacidad</a>
+    </p>
+    <div class="flex justify-center gap-2">
+      <div class="w-1.5 h-1.5 rounded-full bg-primary/20"></div>
+      <div class="w-1.5 h-1.5 rounded-full bg-primary/40"></div>
+      <div class="w-1.5 h-1.5 rounded-full bg-primary/20"></div>
+    </div>
+  </footer>
+
+  <!-- Background decorations -->
+  <div class="fixed top-1/2 left-0 -translate-x-1/2 w-48 h-48 bg-primary-container/10 blur-[80px] rounded-full pointer-events-none -z-10"></div>
+  <div class="fixed bottom-0 right-0 translate-x-1/4 translate-y-1/4 w-64 h-64 bg-primary/5 blur-[100px] rounded-full pointer-events-none -z-10"></div>
+  <div class="absolute bottom-32 -left-16 opacity-5 pointer-events-none">
+    <img alt="" class="w-64 h-64 transform -rotate-12" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhq3vDhUH4xF-N3jWRO2Mgw8C345EjfxirQHyBW5LIOB9DazxyYQSLIt2Of2nRe14PdXQ9hSFv-90JNDLyelQwvhUmTHIC3AmwsiqTa7n7OqCeYKujDLpRDs7XrLZtNIMr5j_agdwGcRuX4GzKWl9JDqKQ7uea3aOcTQryPuY5ltlO0lgii4driGbkLPCTjHuw9GWTIo6zxEJ0ljoOUMPeKeQ5U6bQnhQShPTy-1ZzGVCZj7nBry5jpxptprZC-qEiMK6G1p_YeA">
+  </div>
+
+  <script>
+document.addEventListener('DOMContentLoaded', function() {
+    // ===== ELEMENTOS DEL DOM =====
+    const loginTab = document.getElementById('login-tab');
+    const signupTab = document.getElementById('signup-tab');
+    const loginForm = document.getElementById('login-form');
+    const registrationForm = document.getElementById('registration-form');
+    const togglePhone = document.getElementById('toggle-phone');
+    const toggleEmail = document.getElementById('toggle-email');
+    const phoneContainer = document.getElementById('phone-input-container');
+    const emailContainer = document.getElementById('email-input-container');
+    const loginPhoneInput = document.getElementById('login-phone');
+    const loginEmailInput = document.getElementById('login-email');
+    const loginPasswordInput = document.getElementById('login-password');
+    const loginBtn = document.getElementById('login-btn');
+    const signupBtn = document.getElementById('signup-btn');
+    const signupName = document.getElementById('signup-name');
+    const signupEmail = document.getElementById('signup-email');
+    const signupPhone = document.getElementById('signup-phone');
+    const signupPassword = document.getElementById('signup-password');
+    const signupConfirmPassword = document.getElementById('signup-confirm-password');
+    const driverCheckbox = document.getElementById('driver-checkbox');
+    const togglePasswordBtn = document.getElementById('toggle-password-visibility');
+
+    // ===== FUNCIÓN PARA MOSTRAR MENSAJES =====
+    function showMessage(message, isSuccess = false) {
+        alert(message);
+    }
+
+    // ===== MOSTRAR/OCULTAR CONTRASEÑA =====
+    let passwordVisible = false;
+    if (togglePasswordBtn) {
+        togglePasswordBtn.addEventListener('click', function() {
+            const type = loginPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            loginPasswordInput.setAttribute('type', type);
+            passwordVisible = !passwordVisible;
+            const iconSpan = togglePasswordBtn.querySelector('.material-symbols-outlined');
+            if (iconSpan) {
+                iconSpan.textContent = passwordVisible ? 'visibility' : 'visibility_off';
+            }
+        });
+    }
+
+    // ===== REGISTRO DE USUARIO usando GET =====
+    if (signupBtn) {
+        signupBtn.addEventListener('click', function() {
+            const nombre = signupName.value.trim();
+            const email = signupEmail.value.trim();
+            const telefono = signupPhone.value.trim();
+            const password = signupPassword.value;
+            const confirmPassword = signupConfirmPassword.value;
+            const es_conductor = driverCheckbox.checked ? 1 : 0;
+
+            // Validaciones
+            if (!nombre || !email || !telefono || !password) {
+                showMessage('❌ Por favor completa todos los campos');
+                return;
+            }
+            if (password !== confirmPassword) {
+                showMessage('❌ Las contraseñas no coinciden');
+                return;
+            }
+            if (password.length < 6) {
+                showMessage('❌ La contraseña debe tener al menos 6 caracteres');
+                return;
+            }
+
+            // Construir URL con parámetros GET
+            const url = `backend/registrar.php?nombre=${encodeURIComponent(nombre)}&email=${encodeURIComponent(email)}&telefono=${encodeURIComponent(telefono)}&password=${encodeURIComponent(password)}&es_conductor=${es_conductor}`;
+            
+            console.log('Enviando petición a:', url);
+
+            fetch(url, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Respuesta:', data);
+                if (data.success) {
+                    showMessage('✅ ' + data.message, true);
+                    // Limpiar formulario
+                    signupName.value = '';
+                    signupEmail.value = '';
+                    signupPhone.value = '';
+                    signupPassword.value = '';
+                    signupConfirmPassword.value = '';
+                    driverCheckbox.checked = false;
+                    // Cambiar a pestaña de login después de 2 segundos
+                    setTimeout(() => {
+                        loginTab.click();
+                    }, 2000);
+                } else {
+                    showMessage('❌ ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showMessage('❌ Error de conexión: ' + error.message);
+            });
+        });
+    }
+
+    // ===== INICIO DE SESIÓN usando GET =====
+    if (loginBtn) {
+        loginBtn.addEventListener('click', function() {
+            let identificador = '';
+            if (!phoneContainer.classList.contains('hidden')) {
+                identificador = loginPhoneInput.value.trim();
+            } else {
+                identificador = loginEmailInput.value.trim();
+            }
+            const password = loginPasswordInput.value;
+
+            if (!identificador || !password) {
+                showMessage('❌ Por favor ingresa tus credenciales');
+                return;
+            }
+
+            // Construir URL con parámetros GET
+            const url = `backend/login.php?identificador=${encodeURIComponent(identificador)}&password=${encodeURIComponent(password)}`;
+            
+            console.log('Enviando login a:', url);
+
+            fetch(url, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+    if (data.success) {
+        showMessage('✅ ¡Bienvenido ' + data.usuario.nombre + '!', true);
+        setTimeout(() => {
+            window.location.href = data.redirect; // Redirige según el rol
+        }, 1500);
+    } else {
+        showMessage('❌ ' + data.message);
+    }
+
+            })
+            .catch(error => {
+                console.error('Error login:', error);
+                showMessage('❌ Error de conexión: ' + error.message);
+            });
+        });
+    }
+
+
+    // Después de un login exitoso, verificar si había un viaje pendiente
+const viajePendiente = sessionStorage.getItem('viajePendiente');
+if (viajePendiente) {
+    sessionStorage.removeItem('viajePendiente');
+    const viaje = JSON.parse(viajePendiente);
+    if (confirm(`Tienes un viaje pendiente:\n${viaje.origen} → ${viaje.destino} por ${viaje.tarifaTexto}\n¿Deseas solicitar este viaje ahora?`)) {
+        // Enviar la solicitud del viaje
+        fetch('backend/solicitar_viaje.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                origen: viaje.origen,
+                destino: viaje.destino,
+                precio: viaje.precio
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                alert('✅ ¡Viaje solicitado con éxito!');
+                window.location.href = 'index.html';
+            } else {
+                alert('❌ Error al solicitar viaje: ' + data.message);
+                window.location.href = 'index.html';
+            }
+        })
+        .catch(() => {
+            window.location.href = 'index.html';
+        });
+    } else {
+        window.location.href = 'index.html';
+    }
+}
+    // ===== TABS Y TOGGLES =====
+    if (loginTab && signupTab) {
+        loginTab.addEventListener('click', () => {
+            loginForm.classList.remove('hidden');
+            registrationForm.classList.add('hidden');
+            loginTab.classList.add('bg-white', 'shadow-sm', 'text-primary');
+            loginTab.classList.remove('text-secondary');
+            signupTab.classList.remove('bg-white', 'shadow-sm', 'text-primary');
+            signupTab.classList.add('text-secondary');
+        });
+
+        signupTab.addEventListener('click', () => {
+            registrationForm.classList.remove('hidden');
+            loginForm.classList.add('hidden');
+            signupTab.classList.add('bg-white', 'shadow-sm', 'text-primary');
+            signupTab.classList.remove('text-secondary');
+            loginTab.classList.remove('bg-white', 'shadow-sm', 'text-primary');
+            loginTab.classList.add('text-secondary');
+        });
+    }
+
+    if (togglePhone && toggleEmail && phoneContainer && emailContainer) {
+        togglePhone.addEventListener('click', () => {
+            phoneContainer.classList.remove('hidden');
+            emailContainer.classList.add('hidden');
+            togglePhone.classList.add('bg-white', 'shadow-sm', 'text-primary');
+            togglePhone.classList.remove('text-secondary');
+            toggleEmail.classList.remove('bg-white', 'shadow-sm', 'text-primary');
+            toggleEmail.classList.add('text-secondary');
+        });
+
+        toggleEmail.addEventListener('click', () => {
+            emailContainer.classList.remove('hidden');
+            phoneContainer.classList.add('hidden');
+            toggleEmail.classList.add('bg-white', 'shadow-sm', 'text-primary');
+            toggleEmail.classList.remove('text-secondary');
+            togglePhone.classList.remove('bg-white', 'shadow-sm', 'text-primary');
+            togglePhone.classList.add('text-secondary');
+        });
+    }
+});
+</script>
+</body>
+</html>
